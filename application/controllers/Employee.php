@@ -629,6 +629,10 @@ class Employee extends CI_Controller {
     }
     public function Reset_Password_Hr(){
         if($this->session->userdata('user_login_access') != False) {
+        if($this->session->userdata('user_type') == 'EMPLOYEE'){
+            echo "Access denied";
+            return;
+        }
         $id = $this->input->post('emid');
         $onep = $this->input->post('new1');
         $twop = $this->input->post('new2');
